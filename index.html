@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101210">
+<title>Album Finder · Albüm keşfet</title>
+<link rel="stylesheet" href="./style.css">
+<header><div class="bar"><a class="brand" href="./" aria-label="Album Finder ana sayfa"><i class="mark" aria-hidden="true"></i>Album Finder</a><button id="account" class="outline">Spotify’a bağlan</button></div></header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="record" aria-hidden="true"><i></i></div>
+    <div class="intro"><p class="eyebrow"></p>
+    <h1 id="title">Sıradaki albümünü<br><em>keşfet.</em></h1>
+    <form id="search" role="search"><label class="sr" for="query">Albüm veya sanatçı adı</label><span class="glass" aria-hidden="true"></span><input id="query" type="search" placeholder="Albüm veya sanatçı adını giriniz..." maxlength="150"><button class="green">Ara <span aria-hidden="true">↗</span></button></form></div>
+  </section>
+  <section class="shelf" aria-labelledby="heading"><div class="section-head"><div><p id="source" class="eyebrow">EDİTÖR SEÇKİSİ</p><h2 id="heading">Keşfedilecek albümler</h2></div><button id="reset" class="outline" hidden>Seçkiye dön</button></div>
+  <p id="status" role="status"></p><div id="albums"></div></section>
+</main>
+<dialog id="setup"><form method="dialog"><button class="close" aria-label="Kapat">×</button></form><h2>Spotify’a bağlan</h2><p>Tüm Spotify kataloğunda arama yapmak için uygulamanın Client ID değerini gir. <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Developer Dashboard ↗</a> içindeki uygulama ayarlarına şu dönüş adresini ekle.</p><code id="redirect"></code><form id="login"><label for="client">Client ID</label><input id="client" required pattern="[a-fA-F0-9]{32}" title="32 karakterlik Spotify Client ID" autocomplete="off"><button class="green">Spotify ile devam et ↗</button></form></dialog>
+<script type="module" src="./app.js"></script>
+</html>
