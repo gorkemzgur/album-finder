@@ -2,7 +2,7 @@ import { connect, connected, disconnect, finishLogin, getAlbum, searchAlbums } f
 
 const featured = [
   ["Currents", "Tame Impala", "2015", "79dL7FLiJFOO0EoehUHQBv", "9/9b/Tame_Impala_-_Currents.png"],
-  ["Discovery", "Daft Punk", "2001", "2noRn2Aes5aoNVsU6iWThc", "a/ae/Daft_Punk_-_Discovery.jpg"],
+  ["Discovery", "Daft Punk", "2001", "2noRn2Aes5aoNVsU6iWThc", "b/b7/DaftPunkDiscovery.jpg"],
   ["Rumours", "Fleetwood Mac", "1977", "1bt6q2SruMsBtcerNVtpZB", "f/fb/FMacRumours.PNG"],
   ["OK Computer", "Radiohead", "1997", "6dVIqQ8qmQ5GBnJ9shOYGE", "b/ba/Radioheadokcomputer.png"]
 ].map(([name, artist, year, id, file]) => ({

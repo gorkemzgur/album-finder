@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "album-finder", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5174", "--bind", "127.0.0.1"], "port": 5174 }
+  ]
+}
