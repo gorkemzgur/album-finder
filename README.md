@@ -5,7 +5,9 @@ Spotify kataloğunda albüm ve sanatçı arayan, saf HTML / CSS / JavaScript ile
 ## Özellikler
 
 - **Editör seçkisi:** Giriş yapmadan 4 albümlük sabit bir seçkide arama (Türkçe karakterlerden bağımsız, ör. `ı` ↔ `i`).
-- **Spotify araması:** Bağlandıktan sonra tüm Spotify kataloğunda albüm/sanatçı araması (en fazla 10 sonuç).
+- **Spotify araması:** Bağlandıktan sonra tüm Spotify kataloğunda albüm/sanatçı araması (her seferde 10 sonuç).
+- **Filtreler:** Arama kapsamı (hepsi / sanatçı / albüm), yıl aralığı ve sıralama (yıl yeni → eski, yıl eski → yeni, ad A → Z).
+- **Sayfalama:** "Daha fazla göster" düğmesiyle 10'ar albüm daha yüklenir.
 - **Albüm detayı:** Karta tıklayınca kapak, sanatçı, yıl ve parça listesi (süreleriyle) açılır. Parça listesi için Spotify bağlantısı gerekir.
 - Kartlar ve detay penceresi albümü Spotify'da açan bağlantı içerir; sayfa altında Spotify atıf ibaresi vardır.
 
@@ -39,7 +41,14 @@ Sonra `http://127.0.0.1:5174/` adresine git. Spotify girişi için sayfa HTTPS y
 1. Sorgu boşsa seçki gösterilir.
 2. Bağlı değilsen sorgu, seçkideki albüm ve sanatçı adlarında yerelde aranır.
 3. Bağlıysan `GET /v1/search?type=album` ile Spotify kataloğunda aranır; sonuçlar kart biçimine çevrilir.
-4. Arka arkaya yapılan aramalarda yalnızca en son isteğin sonucu çizilir (`revision` sayacı), böylece geç gelen eski cevap ekranı bozmaz.
+4. "Daha fazla göster" `offset` ile sıradaki 10 sonucu ister ve listeye ekler; Spotify sonraki sayfa olmadığını bildirince düğme gizlenir.
+5. Arka arkaya yapılan aramalarda yalnızca en son isteğin sonucu çizilir (`revision` sayacı), böylece geç gelen eski cevap ekranı bozmaz.
+
+### Filtreler
+
+- **Kapsam ve yıl** Spotify'ın arama sözdizimiyle sorguya eklenir: `artist:"..."` / `album:"..."` ve `year:1990-1995`. Yıl alanlarından biri boşsa 1900 ya da içinde bulunulan yıl kullanılır. Seçkide (giriş yokken) aynı filtreler yerelde uygulanır.
+- **Sıralama** Spotify tarafında yapılamadığı için istemcide, yüklenmiş sonuçlar arasında yapılır; yeni bir sayfa yüklenince tüm liste yeniden sıralanır.
+- Kapsam veya yıl değişince arama otomatik yenilenir, sıralama değişince yeniden istek atılmaz. "Seçkiye dön" filtreleri sıfırlar.
 
 ### Spotify girişi (PKCE)
 
