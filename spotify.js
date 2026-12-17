@@ -73,7 +73,9 @@ async function api(path, params = {}) {
   return response.json();
 }
 
-export const searchAlbums = async query =>
-  (await api("search", { q: query, type: "album", limit: "10" })).albums.items.filter(Boolean);
+export async function searchAlbums(query, offset = 0) {
+  const { albums } = await api("search", { q: query, type: "album", limit: "10", offset: String(offset) });
+  return { items: albums.items.filter(Boolean), more: Boolean(albums.next) };
+}
 
 export const getAlbum = id => api("albums/" + encodeURIComponent(id));

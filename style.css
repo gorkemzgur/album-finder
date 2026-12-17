@@ -3,3 +3,4 @@
 .credit{max-width:1100px;margin:32px auto;padding:0 20px;font-size:13px;opacity:.65}.credit a{color:inherit}
 #detail ol{margin:16px 0;padding-left:22px;max-height:40vh;overflow:auto;color:#c5cdbf;line-height:1.7}
 #detail .cover{display:block;width:min(220px,60%);aspect-ratio:1;object-fit:cover;border-radius:10px;margin:0 0 16px}
+#more{display:block;margin:28px auto 0}

@@ -12,6 +12,7 @@ const featured = [
 const el = id => document.getElementById(id);
 const normalize = value => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
 let revision = 0;
+let lastQuery = "";
 
 function render(albums) {
   el("albums").replaceChildren(...albums.map(album => {
@@ -97,39 +98,57 @@ function showFeatured() {
   el("heading").textContent = "Keşfedilecek albümler";
   el("source").textContent = "EDİTÖR SEÇKİSİ";
   el("reset").hidden = true;
+  el("more").hidden = true;
   el("status").textContent = "";
   render(featured);
 }
 
-async function search() {
-  const query = el("query").value.trim();
+let results = [];
+const toAlbum = a => ({ id: a.id, name: a.name, artist: a.artists.map(artist => artist.name).join(", "),
+  year: a.release_date?.slice(0, 4), cover: a.images?.[0]?.url });
+
+async function search(more = false) {
+  const query = more ? lastQuery : el("query").value.trim();
   if (!query) return showFeatured();
-  const current = ++revision;
+  const current = more ? revision : ++revision;
   const online = connected();
-  el("heading").textContent = "“" + query + "” için sonuçlar";
-  el("source").textContent = online ? "SPOTIFY KATALOĞU" : "EDİTÖR SEÇKİSİ";
-  el("reset").hidden = false;
+  lastQuery = query;
+  el("more").hidden = true;
+  if (!more) {
+    results = [];
+    el("heading").textContent = "“" + query + "” için sonuçlar";
+    el("source").textContent = online ? "SPOTIFY KATALOĞU" : "EDİTÖR SEÇKİSİ";
+    el("reset").hidden = false;
+    render([]);
+  }
   el("status").textContent = "Aranıyor…";
-  render([]);
   try {
-    const albums = online
-      ? (await searchAlbums(query)).map(a => ({ id: a.id, name: a.name,
-          artist: a.artists.map(artist => artist.name).join(", "),
-          year: a.release_date?.slice(0, 4), cover: a.images?.[0]?.url }))
-      : featured.filter(a => normalize(a.name + " " + a.artist).includes(normalize(query)));
-    if (revision !== current) return;
-    render(albums);
-    el("status").textContent = albums.length ? albums.length + " albüm gösteriliyor." :
+    let hasMore = false;
+    if (online) {
+      const page = await searchAlbums(query, results.length);
+      if (revision !== current) return;
+      results = results.concat(page.items.map(toAlbum));
+      hasMore = page.more && page.items.length > 0;
+    } else {
+      results = featured.filter(a => normalize(a.name + " " + a.artist).includes(normalize(query)));
+    }
+    render(results);
+    el("more").hidden = !hasMore;
+    el("status").textContent = results.length ? results.length + " albüm gösteriliyor." :
       online ? "Albüm bulunamadı. Başka bir sanatçı veya albüm adı dene." :
       "Seçkide eşleşme yok. Tüm katalogda aramak için Spotify’a bağlan.";
   } catch (error) {
-    if (revision === current) el("status").textContent = error.message;
+    if (revision === current) {
+      el("status").textContent = error.message;
+      el("more").hidden = !more || !results.length; // retry stays possible after a failed page
+    }
   } finally {
     updateAccount();
   }
 }
 
 el("search").onsubmit = event => { event.preventDefault(); search(); };
+el("more").onclick = () => search(true);
 el("reset").onclick = () => { showFeatured(); el("query").focus(); };
 el("query").oninput = () => { if (!el("query").value) showFeatured(); };
 el("account").onclick = () => {
