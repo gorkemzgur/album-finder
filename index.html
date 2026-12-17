@@ -11,7 +11,8 @@
     <div class="record" aria-hidden="true"><i></i></div>
     <div class="intro"><p class="eyebrow"></p>
     <h1 id="title">Sıradaki albümünü<br><em>keşfet.</em></h1>
-    <form id="search" role="search"><label class="sr" for="query">Albüm veya sanatçı adı</label><span class="glass" aria-hidden="true"></span><input id="query" type="search" placeholder="Albüm veya sanatçı adını giriniz..." maxlength="150"><button class="green">Ara <span aria-hidden="true">↗</span></button></form></div>
+    <form id="search" role="search"><label class="sr" for="query">Albüm veya sanatçı adı</label><span class="glass" aria-hidden="true"></span><input id="query" type="search" placeholder="Albüm veya sanatçı adını giriniz..." maxlength="150"><button class="green">Ara <span aria-hidden="true">↗</span></button></form>
+    <form id="filters" aria-label="Arama filtreleri"><label>Kapsam <select id="scope"><option value="">Hepsi</option><option value="artist">Sanatçı</option><option value="album">Albüm</option></select></label><label>Yıl <input id="from" type="number" min="1900" max="2100" placeholder="başlangıç"> – <input id="to" type="number" min="1900" max="2100" placeholder="bitiş"></label><label>Sırala <select id="sort"><option value="">Önerilen</option><option value="new">Yıl (yeni → eski)</option><option value="old">Yıl (eski → yeni)</option><option value="name">Ad (A → Z)</option></select></label></form></div>
   </section>
   <section class="shelf" aria-labelledby="heading"><div class="section-head"><div><p id="source" class="eyebrow">EDİTÖR SEÇKİSİ</p><h2 id="heading">Keşfedilecek albümler</h2></div><button id="reset" class="outline" hidden>Seçkiye dön</button></div>
   <p id="status" role="status"></p><div id="albums"></div><button id="more" class="outline" hidden>Daha fazla göster</button></section>

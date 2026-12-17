@@ -4,3 +4,7 @@
 #detail ol{margin:16px 0;padding-left:22px;max-height:40vh;overflow:auto;color:#c5cdbf;line-height:1.7}
 #detail .cover{display:block;width:min(220px,60%);aspect-ratio:1;object-fit:cover;border-radius:10px;margin:0 0 16px}
 #more{display:block;margin:28px auto 0}
+#filters{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:13px;color:var(--muted)}
+#filters label{display:flex;align-items:center;gap:6px}
+#filters select,#filters input{background:#121711;color:#f2f4ee;border:1px solid #52604a;border-radius:8px;padding:6px 8px;font-size:13px}
+#filters input{width:84px}
